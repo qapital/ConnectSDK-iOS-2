@@ -8,9 +8,10 @@
 import AuthenticationServices
 
 /// A class that conforms to `ASWebAuthenticationPresentationContextProviding`.
-class AuthenticationSessionContextPresentationProvider: NSObject, ASWebAuthenticationPresentationContextProviding, ASAuthorizationControllerPresentationContextProviding {
+@available(iOS 12.0, *)
+class AuthenticationSessionContextPresentationProvider: NSObject, ASWebAuthenticationPresentationContextProviding {
     /// The window context that the presentation of the authentication should take place in.
-    private let presentationContext: UIWindow
+    let presentationContext: UIWindow
     
     /// Creates an instance of `AuthenticationSessionContextProvider`.
     ///
@@ -21,12 +22,13 @@ class AuthenticationSessionContextPresentationProvider: NSObject, ASWebAuthentic
         super.init()
     }
     
-    @available(iOS 12.0, *)
     func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
         return presentationContext
     }
-    
-    @available(iOS 13.0, *)
+}
+
+@available(iOS 13.0, *)
+extension AuthenticationSessionContextPresentationProvider: ASAuthorizationControllerPresentationContextProviding {
     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
         return presentationContext
     }
